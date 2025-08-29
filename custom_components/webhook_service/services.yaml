@@ -28,7 +28,7 @@ basic_webhook:
       required: false
       selector:
         text:
-  
+
 discord_webhook:
   name: Discord Webhook
   description: Service Provider to use Discord Webhooks
@@ -39,7 +39,24 @@ discord_webhook:
       required: true
       selector:
         text:
-          type:
+    user_name:
+      name: Username
+      description: The name for the webhook user
+      required: false
+      selector:
+        template:
+    avatar_url:
+      name: Profile Picture URL
+      description: The URL of bot user PFP
+      required: false
+      selector:
+        template:
+    content:
+      name: Message Content
+      description: Content of the message sent
+      required: false
+      selector:
+        template:
     title:
       name: Title
       description: The title of the embed
