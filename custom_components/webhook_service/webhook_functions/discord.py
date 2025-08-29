@@ -21,6 +21,11 @@ def run(
     timestamp = data.get("timestamp")
     footer = data.get("footer")
     webhook_url = data.get("webhook")
+
+    username = data.get("user_name")
+    avatar_url = data.get("avatar_url")
+    content = data.get("content")
+
     if not webhook_url:
         _LOGGER.error("No webhook URL provided.")
         return
@@ -58,7 +63,14 @@ def run(
         output_data["thumbnail"] = {"url": f"attachment://{image_name}"}
 
     embed_data = {"embeds": [output_data]}
-
+    
+    if username: 
+        embed_data["username"] = username
+    if content:
+        embed_data["content"] = content
+    if avatar_url:
+        embed_data["avatar_url"] = avatar_url
+    
     if not files:
         result = requests.post(webhook_url, json=embed_data)
     else:
